@@ -16,10 +16,11 @@ export default $config({
     };
   },
   async run() {
+    // Keep the apex for production and isolate preview stages from app subdomains.
     const domain =
-      {
-        production: "joshmc.dev",
-      }[$app.stage] || $app.stage + ".joshmc.dev";
+      $app.stage === "production"
+        ? "joshmc.dev"
+        : `${$app.stage}.dev.joshmc.dev`;
 
     new sst.aws.Astro("PersonalSite", {
       domain: domain,
